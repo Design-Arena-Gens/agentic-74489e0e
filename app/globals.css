@@ -1,0 +1,75 @@
+:root {
+  --bg: #0b1020;
+  --fg: #e8eef9;
+  --muted: #a0aec0;
+  --accent: #5b8cff;
+  --google: #1a73e8;
+  --chatgpt: #10a37f;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 20% -10%, #122040 0%, var(--bg) 55%),
+              radial-gradient(1000px 600px at 120% 120%, #122040 0%, var(--bg) 55%);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.container {
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.subtitle {
+  margin: 0 0 32px;
+  color: var(--muted);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  width: 100%;
+}
+@media (min-width: 560px) {
+  .buttons { grid-template-columns: 1fr 1fr; }
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); }
+
+.btn.google { background: var(--google); }
+.btn.chatgpt { background: var(--chatgpt); }
+
+.hint {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
